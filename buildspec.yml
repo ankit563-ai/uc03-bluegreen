@@ -1,0 +1,11 @@
+version: 0.2
+phases:
+  build:
+    commands:
+      - python3 tests/test.py
+      - chmod +x scripts/*.sh
+artifacts:
+  files:
+    - appspec.yml
+    - site/**/*
+    - scripts/**/*

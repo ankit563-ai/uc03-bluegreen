@@ -1,0 +1,15 @@
+version: 0.0
+os: linux
+files:
+  - source: site/
+    destination: /var/www/html
+file_exists_behavior: OVERWRITE
+hooks:
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 120
+      runas: root
+  ValidateService:
+    - location: scripts/validate.sh
+      timeout: 120
+      runas: root
