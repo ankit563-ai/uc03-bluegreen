@@ -1,8 +1,9 @@
 #!/bin/bash
 set -euxo pipefail
-dnf install -y httpd ruby wget curl
+dnf install -y httpd
 systemctl enable --now httpd
-printf '<h1 style="color:blue">BLUE V1</h1>' > /var/www/html/index.html
+echo '<h1>BLUE V1</h1>' > /var/www/html/index.html
+dnf install -y ruby wget
 cd /tmp
 wget -O install https://aws-codedeploy-${region}.s3.${region}.amazonaws.com/latestv2/install
 chmod +x install
